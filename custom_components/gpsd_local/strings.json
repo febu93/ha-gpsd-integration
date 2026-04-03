@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up GPS (gpsd)",
+        "menu_options": {
+          "scan": "Scan local network (port 2947)",
+          "manual": "Enter address manually"
+        }
+      },
+      "scan": {
+        "title": "Scanning network...",
+        "description": "Scanning your local /24 subnet for gpsd on port 2947. This takes a few seconds."
+      },
+      "pick": {
+        "title": "Select gpsd host",
+        "description": "The following hosts were found with gpsd running on port 2947.",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "manual": {
+        "title": "Manual connection",
+        "description": "Enter the IP address and port of your gpsd instance.",
+        "data": {
+          "host": "Host / IP",
+          "port": "Port"
+        }
+      },
+      "options_initial": {
+        "title": "Adaptive polling",
+        "description": "Configure how often HA polls gpsd. Use a shorter interval when moving.",
+        "data": {
+          "stationaryInterval": "Stationary poll interval",
+          "movingInterval": "Moving poll interval",
+          "speedThreshold": "Speed threshold (stationary ↔ moving)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to gpsd at the given address. Check IP and port."
+    },
+    "abort": {
+      "already_configured": "This gpsd instance is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adaptive polling",
+        "description": "Update how often HA polls gpsd.",
+        "data": {
+          "stationaryInterval": "Stationary poll interval",
+          "movingInterval": "Moving poll interval",
+          "speedThreshold": "Speed threshold (stationary ↔ moving)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fixMode": {
+        "name": "Fix mode",
+        "state": {
+          "unknown": "Unknown",
+          "no_fix": "No fix",
+          "2d_fix": "2D fix",
+          "3d_fix": "3D fix"
+        }
+      },
+      "satellitesTotal": {
+        "name": "Satellites in view"
+      },
+      "satellitesUsed": {
+        "name": "Satellites used"
+      }
+    }
+  }
+}
